@@ -1,0 +1,15 @@
+{
+  "model_class": "LinearSVR",
+  "selected_features": [
+    "f0",
+    "f5",
+    "f10",
+    "f2",
+    "f9",
+    "f4"
+  ],
+  "boosting_flag": null,
+  "train_rows": 1425,
+  "test_rows": 113,
+  "parameters": "{'C': 99.06273994707962, 'dual': 'auto', 'epsilon': 0.006825733043655191, 'fit_intercept': True, 'intercept_scaling': 1.0, 'loss': 'epsilon_insensitive', 'max_iter': 4000, 'random_state': 99, 'tol': 0.001, 'verbose': 0}"
+}

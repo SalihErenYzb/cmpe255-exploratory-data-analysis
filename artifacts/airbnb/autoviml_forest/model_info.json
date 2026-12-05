@@ -1,0 +1,21 @@
+{
+  "model_class": "RandomForestRegressor",
+  "selected_features": [
+    "f10",
+    "f8",
+    "f1",
+    "f5",
+    "f0",
+    "f2",
+    "f11",
+    "f4",
+    "f7",
+    "f6",
+    "f9",
+    "f3"
+  ],
+  "boosting_flag": false,
+  "train_rows": 3430,
+  "test_rows": 9744,
+  "parameters": "{'bootstrap': True, 'ccp_alpha': 0.0, 'criterion': 'squared_error', 'max_depth': 7, 'max_features': 'sqrt', 'max_leaf_nodes': None, 'max_samples': None, 'min_impurity_decrease': 0.0, 'min_samples_leaf': 4, 'min_samples_split': 2, 'min_weight_fraction_leaf': 0.0, 'monotonic_cst': None, 'n_estimators': 292, 'n_jobs': -1, 'oob_score': False, 'random_state': 99, 'verbose': 0, 'warm_start': True}"
+}

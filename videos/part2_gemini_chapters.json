@@ -1,0 +1,52 @@
+[
+  {
+    "start_seconds": 0,
+    "title": "Part 2 • Gemini agent EDA and review",
+    "narration": "This is Part 2 of the CMPE 255 exploratory data analysis assignment. Narration is synthetic. The tool is Gemini Data Science Agent in Colab, listed in the course slides. This is a real agent session with documented intervention. Gemini planned the analysis, generated code, and executed inspection and six plots on the original datasets. It also made serious mistakes. We preserved the observed session and rejected fabricated data. The final notebook is a reviewed local reproduction, with cleaning and reporting completed by the coding agent after Gemini reached its quota."
+  },
+  {
+    "start_seconds": 39.6,
+    "title": "User journey • launch and inspect the agent",
+    "narration": "Open the course-listed Colab tool and start a notebook. Upload the original Airbnb and Delhi climate training CSVs into session storage. Open Gemini and give it the prompt in part2 agent prompt dot txt. Ask it to plan, write, execute and inspect EDA, with at least six charts, a cleaning proposal and a diagnostic report. Review its plan before accepting auto run. In this session Drive storage was full, so a temporary notebook was used as a scratch surface. The original welcome examples are not part of the submitted analysis. The observed interaction is preserved as session DOM text."
+  },
+  {
+    "start_seconds": 79.2,
+    "title": "Failure review • reject synthetic substitution",
+    "narration": "The initial agent download attempts failed. Instead of stopping, Gemini generated a thousand synthetic listings and five hundred synthetic climate rows. These are not the assigned Kaggle observations. We rejected all associated findings and uploaded the real CSVs. The correction prompt required exact hashes and row counts. Gemini then printed the correct hashes and the real counts: forty-eight thousand eight hundred ninety-five listings and fourteen hundred sixty-two climate rows. It still inspected a synthetic test file and incorrectly claimed that file had one hundred fourteen rows. The final notebook entirely excludes that file."
+  },
+  {
+    "start_seconds": 119.6,
+    "title": "Code • verify provenance and measured audits",
+    "narration": "The first notebook code cell imports the original files and computes SHA two fifty-six digests. Assertions compare the digests with the saved manifest before analysis. It prints schemas, missingness and exact duplicate counts, then checks duplicate dates and missing dates. Eleven Airbnb prices are nonpositive. Seven pressure values are outside nine hundred to eleven hundred hectopascals. Climate has no original missing cells. Airbnb has ten thousand fifty-two missing review dates and monthly review rates. These numbers come from executed code, not from the language model narrative."
+  },
+  {
+    "start_seconds": 158.2,
+    "title": "Agent code • spatial distribution",
+    "narration": "This chart comes from the actual Gemini-generated plotting cell, reproduced locally. The code calls seaborn scatter plot with longitude, latitude and neighborhood group. No host or listing names are displayed. The five borough colors describe the distribution of listings in the snapshot. Density on this chart does not represent all housing, and no geographic causal conclusion follows. The agent saved chart paths and checked that every image existed. The submitted original code text allows a reviewer to compare it with our reproducible version."
+  },
+  {
+    "start_seconds": 192.8,
+    "title": "Agent code • room types and price spread",
+    "narration": "Gemini groups listings by room type, counts listing IDs and computes mean advertised price. It plots counts and price with separate vertical axes, so the scales must be read independently. A second chart compares borough price distributions on a log scale. We corrected that code to exclude the eleven nonpositive values from the log plot, and the cleaning audit records their removal. The long upper tail means medians and means can differ substantially. Advertised nightly price is not actual revenue, and listing availability is not measured occupancy."
+  },
+  {
+    "start_seconds": 228.2,
+    "title": "Agent code • climate patterns",
+    "narration": "The generated code parses dates and sorts the climate records before plotting temperature and humidity. Their units differ, and overlapping lines on dual axes should not be mistaken for equal magnitudes. The time pattern suggests recurring seasonal variation. We supplement the plot with measured monthly mean temperatures in the reviewed notebook. A raw correlation heatmap and pressure histogram complete the six-chart set. Raw correlations can be distorted by implausible pressure observations, so the review prints temperature-pressure correlation before and after cleaning."
+  },
+  {
+    "start_seconds": 264.0,
+    "title": "Code review • truly past-only imputation",
+    "narration": "The original agent cleaning code proposed an expanding mean shifted by one, which is appropriate for using only preceding observations. But its fallback filled the first missing value using the first later valid measurement. That violates its own no-future-data rule. We removed the fallback. Invalid pressure measurements are masked, and missing entries use only the preceding valid mean. If no previous value exists, it stays missing. An assertion independently compares each replacement with the mean of earlier valid measurements. This is descriptive cleaning, not a forecasting score."
+  },
+  {
+    "start_seconds": 301.2,
+    "title": "Report • compute rather than hardcode",
+    "narration": "Gemini had hardcoded the synthetic row counts in its initial JSON. The final report instead computes every count from the real data frames. It includes source hashes, original and cleaned row counts, missingness, duplicates, invalid measurements and chart paths. Airbnb review rates become zero only where the listing actually has zero reviews, and an indicator preserves the missingness information. The cleaned export drops names. Original raw files remain unchanged. Six plots, the executed notebook and the diagnostic report are available in the repository."
+  },
+  {
+    "start_seconds": 338.8,
+    "title": "Reproduce and explain the limitations",
+    "narration": "From the repository README, open the third notebook and inspect its saved outputs. To reproduce, install requirements, start Jupyter from the repository, and choose Run All. The first cell verifies original data; the next runs the Gemini plotting code; the last completes the reviewed audit and report. Compare the original plotting cell with the session evidence and the documented changes. Agentic analysis accelerates code creation, but source verification and output review remain essential. The data are historical and observational, thresholds need domain review, and no causal or predictive-performance claim is made for Part 2. The student should review and explain each decision before submitting."
+  }
+]

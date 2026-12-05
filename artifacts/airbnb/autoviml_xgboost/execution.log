@@ -1,0 +1,573 @@
+##############  D A T A   S E T  A N A L Y S I S  #######################
+Training Set Shape = (3430, 13)
+    Training Set Memory Usage = 0.34 MB
+Test Set Shape = (9744, 12)
+    Test Set Memory Usage = 0.89 MB
+Single_Label Target: ['target']
+
+################ Regression VISUALIZATION Started #####################
+No shuffling of data set before training...
+    Using RandomizedSearchCV for Hyper Parameter Tuning. This is 3X faster than GridSearchCV...
+#######################################################################################
+######################## C L A S S I F Y I N G  V A R I A B L E S  ####################
+#######################################################################################
+Classifying variables in data set...
+    12 Predictors classified...
+    No variables removed since no ID or low-information variables found in data set
+##############################################################################
+######     D A T A    P R E P A R A T I O N   AND C L E A N I N G     ########
+##############################################################################
+No Missing Values in train data set
+    Test data has no missing values. Continuing...
+    Completed Label Encoding and Filling of Missing Values for Train and Test Data
+Regression problem: hyperparameters are being optimized for mae
+#######################################################################################
+#####  SULOV:  Searching for Uncorrelated List Of Variables in 7 features ############
+#######################################################################################
+    there are no null values in dataset...
+Splitting selected features into float and categorical (integer) variables:
+    (7) float variables ...
+    (5) categorical vars...
+###############################################################################
+#######     F E A T U R E   S E L E C T I O N    BY   X G B O O S T    ########
+###############################################################################
+Current number of predictors = 12 
+    Finding Important Features using Boosted Trees algorithm...
+        using 12 variables...
+        using 10 variables...
+        using 8 variables...
+        using 6 variables...
+        using 4 variables...
+        using 2 variables...
+Found 12 important features
+    Performing limited feature engineering for binning, add_poly and KMeans_Featurizer flags  ...
+    Train CV Split completed with TRAIN rows =  2744 , CV rows =  686
+    Binning_Flag set to False or there are no float vars in data set to be binned
+    KMeans_Featurizer set to False or there are no float variables in data
+Performing MinMax scaling of train and validation data
+#################################################################################
+######## XGBoost    M O D E L   T R A I N I N G   ##########
+#################################################################################
+Rows in Train data set = 2744
+  Features in Train data set = 12
+    Rows in held-out data set = 686
+     Handling Imbalanced flag...
+Finding Best Model and Hyper Parameters for XGBoost model...
+    CPU Count = 15 in this device
+Using XGBoost Model, Estimated Training time = 0.044 mins
+Training regular model first time is erroring due to 
+All the 225 fits failed.
+It is very likely that your model is misconfigured.
+You can try to debug the error by setting error_score='raise'.
+
+Below are more details about the failures:
+--------------------------------------------------------------------------------
+20 fits failed with the following error:
+Traceback (most recent call last):
+  File "/Users/saliherenyzb/Documents/Codex/2026-12-04/lo/work/venv/lib/python3.12/site-packages/sklearn/model_selection/_validation.py", line 888, in _fit_and_score
+    estimator.fit(X_train, y_train, **fit_params)
+  File "/Users/saliherenyzb/Documents/Codex/2026-12-04/lo/work/venv/lib/python3.12/site-packages/xgboost/core.py", line 620, in inner_f
+    return func(**kwargs)
+           ^^^^^^^^^^^^^^
+  File "/Users/saliherenyzb/Documents/Codex/2026-12-04/lo/work/venv/lib/python3.12/site-packages/xgboost/sklearn.py", line 1025, in fit
+    self._Booster = train(
+                    ^^^^^^
+  File "/Users/saliherenyzb/Documents/Codex/2026-12-04/lo/work/venv/lib/python3.12/site-packages/xgboost/core.py", line 620, in inner_f
+    return func(**kwargs)
+           ^^^^^^^^^^^^^^
+  File "/Users/saliherenyzb/Documents/Codex/2026-12-04/lo/work/venv/lib/python3.12/site-packages/xgboost/training.py", line 185, in train
+    bst.update(dtrain, i, obj)
+  File "/Users/saliherenyzb/Documents/Codex/2026-12-04/lo/work/venv/lib/python3.12/site-packages/xgboost/core.py", line 1918, in update
+    _check_call(_LIB.XGBoosterUpdateOneIter(self.handle,
+  File "/Users/saliherenyzb/Documents/Codex/2026-12-04/lo/work/venv/lib/python3.12/site-packages/xgboost/core.py", line 279, in _check_call
+    raise XGBoostError(py_str(_LIB.XGBGetLastError()))
+xgboost.core.XGBoostError: [22:05:52] /Users/runner/work/xgboost/xgboost/python-package/build/temp.macosx-11.0-arm64-cpython-38/xgboost/src/data/iterative_dmatrix.h:67: Only `hist` and `gpu_hist` tree method can use `QuantileDMatrix`.
+Stack trace:
+  [bt] (0) 1   libxgboost.dylib                    0x000000011f0399f8 dmlc::LogMessageFatal::~LogMessageFatal() + 124
+  [bt] (1) 2   libxgboost.dylib                    0x000000011f0f4f88 auto xgboost::data::IterativeDMatrix::InvalidTreeMethod<xgboost::SortedCSCPage>() + 76
+  [bt] (2) 3   libxgboost.dylib                    0x000000011f21d1b0 xgboost::tree::ColMaker::LazyGetColumnDensity(xgboost::DMatrix*) + 168
+  [bt] (3) 4   libxgboost.dylib                    0x000000011f21c780 xgboost::tree::ColMaker::Update(xgboost::HostDeviceVector<xgboost::detail::GradientPairInternal<float>>*, xgboost::DMatrix*, xgboost::common::Span<xgboost::HostDeviceVector<int>, 18446744073709551615ul>, std::__1::vector<xgboost::RegTree*, std::__1::allocator<xgboost::RegTree*>> const&) + 220
+  [bt] (4) 5   libxgboost.dylib                    0x000000011f12165c xgboost::gbm::GBTree::BoostNewTrees(xgboost::HostDeviceVector<xgboost::detail::GradientPairInternal<float>>*, xgboost::DMatrix*, int, std::__1::vector<std::__1::unique_ptr<xgboost::RegTree, std::__1::default_delete<xgboost::RegTree>>, std::__1::allocator<std::__1::unique_ptr<xgboost::RegTree, std::__1::default_delete<xgboost::RegTree>>>>*) + 1860
+  [bt] (5) 6   libxgboost.dylib                    0x000000011f11b440 xgboost::gbm::GBTree::DoBoost(xgboost::DMatrix*, xgboost::HostDeviceVector<xgboost::detail::GradientPairInternal<float>>*, xgboost::PredictionCacheEntry*, xgboost::ObjFunction const*) + 460
+  [bt] (6) 7   libxgboost.dylib                    0x000000011f13a72c xgboost::LearnerImpl::UpdateOneIter(int, std::__1::shared_ptr<xgboost::DMatrix>) + 692
+  [bt] (7) 8   libxgboost.dylib                    0x000000011f053248 XGBoosterUpdateOneIter + 144
+  [bt] (8) 9   python3.12                          0x00000001024b8050 ffi_call_SYSV + 80
+
+
+
+--------------------------------------------------------------------------------
+14 fits failed with the following error:
+Traceback (most recent call last):
+  File "/Users/saliherenyzb/Documents/Codex/2026-12-04/lo/work/venv/lib/python3.12/site-packages/sklearn/model_selection/_validation.py", line 888, in _fit_and_score
+    estimator.fit(X_train, y_train, **fit_params)
+  File "/Users/saliherenyzb/Documents/Codex/2026-12-04/lo/work/venv/lib/python3.12/site-packages/xgboost/core.py", line 620, in inner_f
+    return func(**kwargs)
+           ^^^^^^^^^^^^^^
+  File "/Users/saliherenyzb/Documents/Codex/2026-12-04/lo/work/venv/lib/python3.12/site-packages/xgboost/sklearn.py", line 1025, in fit
+    self._Booster = train(
+                    ^^^^^^
+  File "/Users/saliherenyzb/Documents/Codex/2026-12-04/lo/work/venv/lib/python3.12/site-packages/xgboost/core.py", line 620, in inner_f
+    return func(**kwargs)
+           ^^^^^^^^^^^^^^
+  File "/Users/saliherenyzb/Documents/Codex/2026-12-04/lo/work/venv/lib/python3.12/site-packages/xgboost/training.py", line 185, in train
+    bst.update(dtrain, i, obj)
+  File "/Users/saliherenyzb/Documents/Codex/2026-12-04/lo/work/venv/lib/python3.12/site-packages/xgboost/core.py", line 1918, in update
+    _check_call(_LIB.XGBoosterUpdateOneIter(self.handle,
+  File "/Users/saliherenyzb/Documents/Codex/2026-12-04/lo/work/venv/lib/python3.12/site-packages/xgboost/core.py", line 279, in _check_call
+    raise XGBoostError(py_str(_LIB.XGBGetLastError()))
+xgboost.core.XGBoostError: [22:05:52] /Users/runner/work/xgboost/xgboost/python-package/build/temp.macosx-11.0-arm64-cpython-38/xgboost/src/data/iterative_dmatrix.h:67: Only `hist` and `gpu_hist` tree method can use `QuantileDMatrix`.
+Stack trace:
+  [bt] (0) 1   libxgboost.dylib                    0x000000011fce59f8 dmlc::LogMessageFatal::~LogMessageFatal() + 124
+  [bt] (1) 2   libxgboost.dylib                    0x000000011fda0f88 auto xgboost::data::IterativeDMatrix::InvalidTreeMethod<xgboost::SortedCSCPage>() + 76
+  [bt] (2) 3   libxgboost.dylib                    0x000000011fec91b0 xgboost::tree::ColMaker::LazyGetColumnDensity(xgboost::DMatrix*) + 168
+  [bt] (3) 4   libxgboost.dylib                    0x000000011fec8780 xgboost::tree::ColMaker::Update(xgboost::HostDeviceVector<xgboost::detail::GradientPairInternal<float>>*, xgboost::DMatrix*, xgboost::common::Span<xgboost::HostDeviceVector<int>, 18446744073709551615ul>, std::__1::vector<xgboost::RegTree*, std::__1::allocator<xgboost::RegTree*>> const&) + 220
+  [bt] (4) 5   libxgboost.dylib                    0x000000011fdcd65c xgboost::gbm::GBTree::BoostNewTrees(xgboost::HostDeviceVector<xgboost::detail::GradientPairInternal<float>>*, xgboost::DMatrix*, int, std::__1::vector<std::__1::unique_ptr<xgboost::RegTree, std::__1::default_delete<xgboost::RegTree>>, std::__1::allocator<std::__1::unique_ptr<xgboost::RegTree, std::__1::default_delete<xgboost::RegTree>>>>*) + 1860
+  [bt] (5) 6   libxgboost.dylib                    0x000000011fdc7440 xgboost::gbm::GBTree::DoBoost(xgboost::DMatrix*, xgboost::HostDeviceVector<xgboost::detail::GradientPairInternal<float>>*, xgboost::PredictionCacheEntry*, xgboost::ObjFunction const*) + 460
+  [bt] (6) 7   libxgboost.dylib                    0x000000011fde672c xgboost::LearnerImpl::UpdateOneIter(int, std::__1::shared_ptr<xgboost::DMatrix>) + 692
+  [bt] (7) 8   libxgboost.dylib                    0x000000011fcff248 XGBoosterUpdateOneIter + 144
+  [bt] (8) 9   python3.12                          0x000000010307c050 ffi_call_SYSV + 80
+
+
+
+--------------------------------------------------------------------------------
+16 fits failed with the following error:
+Traceback (most recent call last):
+  File "/Users/saliherenyzb/Documents/Codex/2026-12-04/lo/work/venv/lib/python3.12/site-packages/sklearn/model_selection/_validation.py", line 888, in _fit_and_score
+    estimator.fit(X_train, y_train, **fit_params)
+  File "/Users/saliherenyzb/Documents/Codex/2026-12-04/lo/work/venv/lib/python3.12/site-packages/xgboost/core.py", line 620, in inner_f
+    return func(**kwargs)
+           ^^^^^^^^^^^^^^
+  File "/Users/saliherenyzb/Documents/Codex/2026-12-04/lo/work/venv/lib/python3.12/site-packages/xgboost/sklearn.py", line 1025, in fit
+    self._Booster = train(
+                    ^^^^^^
+  File "/Users/saliherenyzb/Documents/Codex/2026-12-04/lo/work/venv/lib/python3.12/site-packages/xgboost/core.py", line 620, in inner_f
+    return func(**kwargs)
+           ^^^^^^^^^^^^^^
+  File "/Users/saliherenyzb/Documents/Codex/2026-12-04/lo/work/venv/lib/python3.12/site-packages/xgboost/training.py", line 185, in train
+    bst.update(dtrain, i, obj)
+  File "/Users/saliherenyzb/Documents/Codex/2026-12-04/lo/work/venv/lib/python3.12/site-packages/xgboost/core.py", line 1918, in update
+    _check_call(_LIB.XGBoosterUpdateOneIter(self.handle,
+  File "/Users/saliherenyzb/Documents/Codex/2026-12-04/lo/work/venv/lib/python3.12/site-packages/xgboost/core.py", line 279, in _check_call
+    raise XGBoostError(py_str(_LIB.XGBGetLastError()))
+xgboost.core.XGBoostError: [22:05:52] /Users/runner/work/xgboost/xgboost/python-package/build/temp.macosx-11.0-arm64-cpython-38/xgboost/src/data/iterative_dmatrix.h:67: Only `hist` and `gpu_hist` tree method can use `QuantileDMatrix`.
+Stack trace:
+  [bt] (0) 1   libxgboost.dylib                    0x000000011d6a99f8 dmlc::LogMessageFatal::~LogMessageFatal() + 124
+  [bt] (1) 2   libxgboost.dylib                    0x000000011d764f88 auto xgboost::data::IterativeDMatrix::InvalidTreeMethod<xgboost::SortedCSCPage>() + 76
+  [bt] (2) 3   libxgboost.dylib                    0x000000011d88d1b0 xgboost::tree::ColMaker::LazyGetColumnDensity(xgboost::DMatrix*) + 168
+  [bt] (3) 4   libxgboost.dylib                    0x000000011d88c780 xgboost::tree::ColMaker::Update(xgboost::HostDeviceVector<xgboost::detail::GradientPairInternal<float>>*, xgboost::DMatrix*, xgboost::common::Span<xgboost::HostDeviceVector<int>, 18446744073709551615ul>, std::__1::vector<xgboost::RegTree*, std::__1::allocator<xgboost::RegTree*>> const&) + 220
+  [bt] (4) 5   libxgboost.dylib                    0x000000011d79165c xgboost::gbm::GBTree::BoostNewTrees(xgboost::HostDeviceVector<xgboost::detail::GradientPairInternal<float>>*, xgboost::DMatrix*, int, std::__1::vector<std::__1::unique_ptr<xgboost::RegTree, std::__1::default_delete<xgboost::RegTree>>, std::__1::allocator<std::__1::unique_ptr<xgboost::RegTree, std::__1::default_delete<xgboost::RegTree>>>>*) + 1860
+  [bt] (5) 6   libxgboost.dylib                    0x000000011d78b440 xgboost::gbm::GBTree::DoBoost(xgboost::DMatrix*, xgboost::HostDeviceVector<xgboost::detail::GradientPairInternal<float>>*, xgboost::PredictionCacheEntry*, xgboost::ObjFunction const*) + 460
+  [bt] (6) 7   libxgboost.dylib                    0x000000011d7aa72c xgboost::LearnerImpl::UpdateOneIter(int, std::__1::shared_ptr<xgboost::DMatrix>) + 692
+  [bt] (7) 8   libxgboost.dylib                    0x000000011d6c3248 XGBoosterUpdateOneIter + 144
+  [bt] (8) 9   python3.12                          0x0000000100b94050 ffi_call_SYSV + 80
+
+
+
+--------------------------------------------------------------------------------
+16 fits failed with the following error:
+Traceback (most recent call last):
+  File "/Users/saliherenyzb/Documents/Codex/2026-12-04/lo/work/venv/lib/python3.12/site-packages/sklearn/model_selection/_validation.py", line 888, in _fit_and_score
+    estimator.fit(X_train, y_train, **fit_params)
+  File "/Users/saliherenyzb/Documents/Codex/2026-12-04/lo/work/venv/lib/python3.12/site-packages/xgboost/core.py", line 620, in inner_f
+    return func(**kwargs)
+           ^^^^^^^^^^^^^^
+  File "/Users/saliherenyzb/Documents/Codex/2026-12-04/lo/work/venv/lib/python3.12/site-packages/xgboost/sklearn.py", line 1025, in fit
+    self._Booster = train(
+                    ^^^^^^
+  File "/Users/saliherenyzb/Documents/Codex/2026-12-04/lo/work/venv/lib/python3.12/site-packages/xgboost/core.py", line 620, in inner_f
+    return func(**kwargs)
+           ^^^^^^^^^^^^^^
+  File "/Users/saliherenyzb/Documents/Codex/2026-12-04/lo/work/venv/lib/python3.12/site-packages/xgboost/training.py", line 185, in train
+    bst.update(dtrain, i, obj)
+  File "/Users/saliherenyzb/Documents/Codex/2026-12-04/lo/work/venv/lib/python3.12/site-packages/xgboost/core.py", line 1918, in update
+    _check_call(_LIB.XGBoosterUpdateOneIter(self.handle,
+  File "/Users/saliherenyzb/Documents/Codex/2026-12-04/lo/work/venv/lib/python3.12/site-packages/xgboost/core.py", line 279, in _check_call
+    raise XGBoostError(py_str(_LIB.XGBGetLastError()))
+xgboost.core.XGBoostError: [22:05:52] /Users/runner/work/xgboost/xgboost/python-package/build/temp.macosx-11.0-arm64-cpython-38/xgboost/src/data/iterative_dmatrix.h:67: Only `hist` and `gpu_hist` tree method can use `QuantileDMatrix`.
+Stack trace:
+  [bt] (0) 1   libxgboost.dylib                    0x000000011d7199f8 dmlc::LogMessageFatal::~LogMessageFatal() + 124
+  [bt] (1) 2   libxgboost.dylib                    0x000000011d7d4f88 auto xgboost::data::IterativeDMatrix::InvalidTreeMethod<xgboost::SortedCSCPage>() + 76
+  [bt] (2) 3   libxgboost.dylib                    0x000000011d8fd1b0 xgboost::tree::ColMaker::LazyGetColumnDensity(xgboost::DMatrix*) + 168
+  [bt] (3) 4   libxgboost.dylib                    0x000000011d8fc780 xgboost::tree::ColMaker::Update(xgboost::HostDeviceVector<xgboost::detail::GradientPairInternal<float>>*, xgboost::DMatrix*, xgboost::common::Span<xgboost::HostDeviceVector<int>, 18446744073709551615ul>, std::__1::vector<xgboost::RegTree*, std::__1::allocator<xgboost::RegTree*>> const&) + 220
+  [bt] (4) 5   libxgboost.dylib                    0x000000011d80165c xgboost::gbm::GBTree::BoostNewTrees(xgboost::HostDeviceVector<xgboost::detail::GradientPairInternal<float>>*, xgboost::DMatrix*, int, std::__1::vector<std::__1::unique_ptr<xgboost::RegTree, std::__1::default_delete<xgboost::RegTree>>, std::__1::allocator<std::__1::unique_ptr<xgboost::RegTree, std::__1::default_delete<xgboost::RegTree>>>>*) + 1860
+  [bt] (5) 6   libxgboost.dylib                    0x000000011d7fb440 xgboost::gbm::GBTree::DoBoost(xgboost::DMatrix*, xgboost::HostDeviceVector<xgboost::detail::GradientPairInternal<float>>*, xgboost::PredictionCacheEntry*, xgboost::ObjFunction const*) + 460
+  [bt] (6) 7   libxgboost.dylib                    0x000000011d81a72c xgboost::LearnerImpl::UpdateOneIter(int, std::__1::shared_ptr<xgboost::DMatrix>) + 692
+  [bt] (7) 8   libxgboost.dylib                    0x000000011d733248 XGBoosterUpdateOneIter + 144
+  [bt] (8) 9   python3.12                          0x0000000100ba8050 ffi_call_SYSV + 80
+
+
+
+--------------------------------------------------------------------------------
+20 fits failed with the following error:
+Traceback (most recent call last):
+  File "/Users/saliherenyzb/Documents/Codex/2026-12-04/lo/work/venv/lib/python3.12/site-packages/sklearn/model_selection/_validation.py", line 888, in _fit_and_score
+    estimator.fit(X_train, y_train, **fit_params)
+  File "/Users/saliherenyzb/Documents/Codex/2026-12-04/lo/work/venv/lib/python3.12/site-packages/xgboost/core.py", line 620, in inner_f
+    return func(**kwargs)
+           ^^^^^^^^^^^^^^
+  File "/Users/saliherenyzb/Documents/Codex/2026-12-04/lo/work/venv/lib/python3.12/site-packages/xgboost/sklearn.py", line 1025, in fit
+    self._Booster = train(
+                    ^^^^^^
+  File "/Users/saliherenyzb/Documents/Codex/2026-12-04/lo/work/venv/lib/python3.12/site-packages/xgboost/core.py", line 620, in inner_f
+    return func(**kwargs)
+           ^^^^^^^^^^^^^^
+  File "/Users/saliherenyzb/Documents/Codex/2026-12-04/lo/work/venv/lib/python3.12/site-packages/xgboost/training.py", line 185, in train
+    bst.update(dtrain, i, obj)
+  File "/Users/saliherenyzb/Documents/Codex/2026-12-04/lo/work/venv/lib/python3.12/site-packages/xgboost/core.py", line 1918, in update
+    _check_call(_LIB.XGBoosterUpdateOneIter(self.handle,
+  File "/Users/saliherenyzb/Documents/Codex/2026-12-04/lo/work/venv/lib/python3.12/site-packages/xgboost/core.py", line 279, in _check_call
+    raise XGBoostError(py_str(_LIB.XGBGetLastError()))
+xgboost.core.XGBoostError: [22:05:52] /Users/runner/work/xgboost/xgboost/python-package/build/temp.macosx-11.0-arm64-cpython-38/xgboost/src/data/iterative_dmatrix.h:67: Only `hist` and `gpu_hist` tree method can use `QuantileDMatrix`.
+Stack trace:
+  [bt] (0) 1   libxgboost.dylib                    0x000000011f1c19f8 dmlc::LogMessageFatal::~LogMessageFatal() + 124
+  [bt] (1) 2   libxgboost.dylib                    0x000000011f27cf88 auto xgboost::data::IterativeDMatrix::InvalidTreeMethod<xgboost::SortedCSCPage>() + 76
+  [bt] (2) 3   libxgboost.dylib                    0x000000011f3a51b0 xgboost::tree::ColMaker::LazyGetColumnDensity(xgboost::DMatrix*) + 168
+  [bt] (3) 4   libxgboost.dylib                    0x000000011f3a4780 xgboost::tree::ColMaker::Update(xgboost::HostDeviceVector<xgboost::detail::GradientPairInternal<float>>*, xgboost::DMatrix*, xgboost::common::Span<xgboost::HostDeviceVector<int>, 18446744073709551615ul>, std::__1::vector<xgboost::RegTree*, std::__1::allocator<xgboost::RegTree*>> const&) + 220
+  [bt] (4) 5   libxgboost.dylib                    0x000000011f2a965c xgboost::gbm::GBTree::BoostNewTrees(xgboost::HostDeviceVector<xgboost::detail::GradientPairInternal<float>>*, xgboost::DMatrix*, int, std::__1::vector<std::__1::unique_ptr<xgboost::RegTree, std::__1::default_delete<xgboost::RegTree>>, std::__1::allocator<std::__1::unique_ptr<xgboost::RegTree, std::__1::default_delete<xgboost::RegTree>>>>*) + 1860
+  [bt] (5) 6   libxgboost.dylib                    0x000000011f2a3440 xgboost::gbm::GBTree::DoBoost(xgboost::DMatrix*, xgboost::HostDeviceVector<xgboost::detail::GradientPairInternal<float>>*, xgboost::PredictionCacheEntry*, xgboost::ObjFunction const*) + 460
+  [bt] (6) 7   libxgboost.dylib                    0x000000011f2c272c xgboost::LearnerImpl::UpdateOneIter(int, std::__1::shared_ptr<xgboost::DMatrix>) + 692
+  [bt] (7) 8   libxgboost.dylib                    0x000000011f1db248 XGBoosterUpdateOneIter + 144
+  [bt] (8) 9   python3.12                          0x0000000102590050 ffi_call_SYSV + 80
+
+
+
+--------------------------------------------------------------------------------
+11 fits failed with the following error:
+Traceback (most recent call last):
+  File "/Users/saliherenyzb/Documents/Codex/2026-12-04/lo/work/venv/lib/python3.12/site-packages/sklearn/model_selection/_validation.py", line 888, in _fit_and_score
+    estimator.fit(X_train, y_train, **fit_params)
+  File "/Users/saliherenyzb/Documents/Codex/2026-12-04/lo/work/venv/lib/python3.12/site-packages/xgboost/core.py", line 620, in inner_f
+    return func(**kwargs)
+           ^^^^^^^^^^^^^^
+  File "/Users/saliherenyzb/Documents/Codex/2026-12-04/lo/work/venv/lib/python3.12/site-packages/xgboost/sklearn.py", line 1025, in fit
+    self._Booster = train(
+                    ^^^^^^
+  File "/Users/saliherenyzb/Documents/Codex/2026-12-04/lo/work/venv/lib/python3.12/site-packages/xgboost/core.py", line 620, in inner_f
+    return func(**kwargs)
+           ^^^^^^^^^^^^^^
+  File "/Users/saliherenyzb/Documents/Codex/2026-12-04/lo/work/venv/lib/python3.12/site-packages/xgboost/training.py", line 185, in train
+    bst.update(dtrain, i, obj)
+  File "/Users/saliherenyzb/Documents/Codex/2026-12-04/lo/work/venv/lib/python3.12/site-packages/xgboost/core.py", line 1918, in update
+    _check_call(_LIB.XGBoosterUpdateOneIter(self.handle,
+  File "/Users/saliherenyzb/Documents/Codex/2026-12-04/lo/work/venv/lib/python3.12/site-packages/xgboost/core.py", line 279, in _check_call
+    raise XGBoostError(py_str(_LIB.XGBGetLastError()))
+xgboost.core.XGBoostError: [22:05:52] /Users/runner/work/xgboost/xgboost/python-package/build/temp.macosx-11.0-arm64-cpython-38/xgboost/src/data/iterative_dmatrix.h:67: Only `hist` and `gpu_hist` tree method can use `QuantileDMatrix`.
+Stack trace:
+  [bt] (0) 1   libxgboost.dylib                    0x000000011f3019f8 dmlc::LogMessageFatal::~LogMessageFatal() + 124
+  [bt] (1) 2   libxgboost.dylib                    0x000000011f3bcf88 auto xgboost::data::IterativeDMatrix::InvalidTreeMethod<xgboost::SortedCSCPage>() + 76
+  [bt] (2) 3   libxgboost.dylib                    0x000000011f4e51b0 xgboost::tree::ColMaker::LazyGetColumnDensity(xgboost::DMatrix*) + 168
+  [bt] (3) 4   libxgboost.dylib                    0x000000011f4e4780 xgboost::tree::ColMaker::Update(xgboost::HostDeviceVector<xgboost::detail::GradientPairInternal<float>>*, xgboost::DMatrix*, xgboost::common::Span<xgboost::HostDeviceVector<int>, 18446744073709551615ul>, std::__1::vector<xgboost::RegTree*, std::__1::allocator<xgboost::RegTree*>> const&) + 220
+  [bt] (4) 5   libxgboost.dylib                    0x000000011f3e965c xgboost::gbm::GBTree::BoostNewTrees(xgboost::HostDeviceVector<xgboost::detail::GradientPairInternal<float>>*, xgboost::DMatrix*, int, std::__1::vector<std::__1::unique_ptr<xgboost::RegTree, std::__1::default_delete<xgboost::RegTree>>, std::__1::allocator<std::__1::unique_ptr<xgboost::RegTree, std::__1::default_delete<xgboost::RegTree>>>>*) + 1860
+  [bt] (5) 6   libxgboost.dylib                    0x000000011f3e3440 xgboost::gbm::GBTree::DoBoost(xgboost::DMatrix*, xgboost::HostDeviceVector<xgboost::detail::GradientPairInternal<float>>*, xgboost::PredictionCacheEntry*, xgboost::ObjFunction const*) + 460
+  [bt] (6) 7   libxgboost.dylib                    0x000000011f40272c xgboost::LearnerImpl::UpdateOneIter(int, std::__1::shared_ptr<xgboost::DMatrix>) + 692
+  [bt] (7) 8   libxgboost.dylib                    0x000000011f31b248 XGBoosterUpdateOneIter + 144
+  [bt] (8) 9   python3.12                          0x00000001027b8050 ffi_call_SYSV + 80
+
+
+
+--------------------------------------------------------------------------------
+12 fits failed with the following error:
+Traceback (most recent call last):
+  File "/Users/saliherenyzb/Documents/Codex/2026-12-04/lo/work/venv/lib/python3.12/site-packages/sklearn/model_selection/_validation.py", line 888, in _fit_and_score
+    estimator.fit(X_train, y_train, **fit_params)
+  File "/Users/saliherenyzb/Documents/Codex/2026-12-04/lo/work/venv/lib/python3.12/site-packages/xgboost/core.py", line 620, in inner_f
+    return func(**kwargs)
+           ^^^^^^^^^^^^^^
+  File "/Users/saliherenyzb/Documents/Codex/2026-12-04/lo/work/venv/lib/python3.12/site-packages/xgboost/sklearn.py", line 1025, in fit
+    self._Booster = train(
+                    ^^^^^^
+  File "/Users/saliherenyzb/Documents/Codex/2026-12-04/lo/work/venv/lib/python3.12/site-packages/xgboost/core.py", line 620, in inner_f
+    return func(**kwargs)
+           ^^^^^^^^^^^^^^
+  File "/Users/saliherenyzb/Documents/Codex/2026-12-04/lo/work/venv/lib/python3.12/site-packages/xgboost/training.py", line 185, in train
+    bst.update(dtrain, i, obj)
+  File "/Users/saliherenyzb/Documents/Codex/2026-12-04/lo/work/venv/lib/python3.12/site-packages/xgboost/core.py", line 1918, in update
+    _check_call(_LIB.XGBoosterUpdateOneIter(self.handle,
+  File "/Users/saliherenyzb/Documents/Codex/2026-12-04/lo/work/venv/lib/python3.12/site-packages/xgboost/core.py", line 279, in _check_call
+    raise XGBoostError(py_str(_LIB.XGBGetLastError()))
+xgboost.core.XGBoostError: [22:05:52] /Users/runner/work/xgboost/xgboost/python-package/build/temp.macosx-11.0-arm64-cpython-38/xgboost/src/data/iterative_dmatrix.h:67: Only `hist` and `gpu_hist` tree method can use `QuantileDMatrix`.
+Stack trace:
+  [bt] (0) 1   libxgboost.dylib                    0x000000011fffd9f8 dmlc::LogMessageFatal::~LogMessageFatal() + 124
+  [bt] (1) 2   libxgboost.dylib                    0x00000001200b8f88 auto xgboost::data::IterativeDMatrix::InvalidTreeMethod<xgboost::SortedCSCPage>() + 76
+  [bt] (2) 3   libxgboost.dylib                    0x00000001201e11b0 xgboost::tree::ColMaker::LazyGetColumnDensity(xgboost::DMatrix*) + 168
+  [bt] (3) 4   libxgboost.dylib                    0x00000001201e0780 xgboost::tree::ColMaker::Update(xgboost::HostDeviceVector<xgboost::detail::GradientPairInternal<float>>*, xgboost::DMatrix*, xgboost::common::Span<xgboost::HostDeviceVector<int>, 18446744073709551615ul>, std::__1::vector<xgboost::RegTree*, std::__1::allocator<xgboost::RegTree*>> const&) + 220
+  [bt] (4) 5   libxgboost.dylib                    0x00000001200e565c xgboost::gbm::GBTree::BoostNewTrees(xgboost::HostDeviceVector<xgboost::detail::GradientPairInternal<float>>*, xgboost::DMatrix*, int, std::__1::vector<std::__1::unique_ptr<xgboost::RegTree, std::__1::default_delete<xgboost::RegTree>>, std::__1::allocator<std::__1::unique_ptr<xgboost::RegTree, std::__1::default_delete<xgboost::RegTree>>>>*) + 1860
+  [bt] (5) 6   libxgboost.dylib                    0x00000001200df440 xgboost::gbm::GBTree::DoBoost(xgboost::DMatrix*, xgboost::HostDeviceVector<xgboost::detail::GradientPairInternal<float>>*, xgboost::PredictionCacheEntry*, xgboost::ObjFunction const*) + 460
+  [bt] (6) 7   libxgboost.dylib                    0x00000001200fe72c xgboost::LearnerImpl::UpdateOneIter(int, std::__1::shared_ptr<xgboost::DMatrix>) + 692
+  [bt] (7) 8   libxgboost.dylib                    0x0000000120017248 XGBoosterUpdateOneIter + 144
+  [bt] (8) 9   python3.12                          0x000000010335c050 ffi_call_SYSV + 80
+
+
+
+--------------------------------------------------------------------------------
+16 fits failed with the following error:
+Traceback (most recent call last):
+  File "/Users/saliherenyzb/Documents/Codex/2026-12-04/lo/work/venv/lib/python3.12/site-packages/sklearn/model_selection/_validation.py", line 888, in _fit_and_score
+    estimator.fit(X_train, y_train, **fit_params)
+  File "/Users/saliherenyzb/Documents/Codex/2026-12-04/lo/work/venv/lib/python3.12/site-packages/xgboost/core.py", line 620, in inner_f
+    return func(**kwargs)
+           ^^^^^^^^^^^^^^
+  File "/Users/saliherenyzb/Documents/Codex/2026-12-04/lo/work/venv/lib/python3.12/site-packages/xgboost/sklearn.py", line 1025, in fit
+    self._Booster = train(
+                    ^^^^^^
+  File "/Users/saliherenyzb/Documents/Codex/2026-12-04/lo/work/venv/lib/python3.12/site-packages/xgboost/core.py", line 620, in inner_f
+    return func(**kwargs)
+           ^^^^^^^^^^^^^^
+  File "/Users/saliherenyzb/Documents/Codex/2026-12-04/lo/work/venv/lib/python3.12/site-packages/xgboost/training.py", line 185, in train
+    bst.update(dtrain, i, obj)
+  File "/Users/saliherenyzb/Documents/Codex/2026-12-04/lo/work/venv/lib/python3.12/site-packages/xgboost/core.py", line 1918, in update
+    _check_call(_LIB.XGBoosterUpdateOneIter(self.handle,
+  File "/Users/saliherenyzb/Documents/Codex/2026-12-04/lo/work/venv/lib/python3.12/site-packages/xgboost/core.py", line 279, in _check_call
+    raise XGBoostError(py_str(_LIB.XGBGetLastError()))
+xgboost.core.XGBoostError: [22:05:52] /Users/runner/work/xgboost/xgboost/python-package/build/temp.macosx-11.0-arm64-cpython-38/xgboost/src/data/iterative_dmatrix.h:67: Only `hist` and `gpu_hist` tree method can use `QuantileDMatrix`.
+Stack trace:
+  [bt] (0) 1   libxgboost.dylib                    0x000000011f6399f8 dmlc::LogMessageFatal::~LogMessageFatal() + 124
+  [bt] (1) 2   libxgboost.dylib                    0x000000011f6f4f88 auto xgboost::data::IterativeDMatrix::InvalidTreeMethod<xgboost::SortedCSCPage>() + 76
+  [bt] (2) 3   libxgboost.dylib                    0x000000011f81d1b0 xgboost::tree::ColMaker::LazyGetColumnDensity(xgboost::DMatrix*) + 168
+  [bt] (3) 4   libxgboost.dylib                    0x000000011f81c780 xgboost::tree::ColMaker::Update(xgboost::HostDeviceVector<xgboost::detail::GradientPairInternal<float>>*, xgboost::DMatrix*, xgboost::common::Span<xgboost::HostDeviceVector<int>, 18446744073709551615ul>, std::__1::vector<xgboost::RegTree*, std::__1::allocator<xgboost::RegTree*>> const&) + 220
+  [bt] (4) 5   libxgboost.dylib                    0x000000011f72165c xgboost::gbm::GBTree::BoostNewTrees(xgboost::HostDeviceVector<xgboost::detail::GradientPairInternal<float>>*, xgboost::DMatrix*, int, std::__1::vector<std::__1::unique_ptr<xgboost::RegTree, std::__1::default_delete<xgboost::RegTree>>, std::__1::allocator<std::__1::unique_ptr<xgboost::RegTree, std::__1::default_delete<xgboost::RegTree>>>>*) + 1860
+  [bt] (5) 6   libxgboost.dylib                    0x000000011f71b440 xgboost::gbm::GBTree::DoBoost(xgboost::DMatrix*, xgboost::HostDeviceVector<xgboost::detail::GradientPairInternal<float>>*, xgboost::PredictionCacheEntry*, xgboost::ObjFunction const*) + 460
+  [bt] (6) 7   libxgboost.dylib                    0x000000011f73a72c xgboost::LearnerImpl::UpdateOneIter(int, std::__1::shared_ptr<xgboost::DMatrix>) + 692
+  [bt] (7) 8   libxgboost.dylib                    0x000000011f653248 XGBoosterUpdateOneIter + 144
+  [bt] (8) 9   python3.12                          0x0000000102ab8050 ffi_call_SYSV + 80
+
+
+
+--------------------------------------------------------------------------------
+17 fits failed with the following error:
+Traceback (most recent call last):
+  File "/Users/saliherenyzb/Documents/Codex/2026-12-04/lo/work/venv/lib/python3.12/site-packages/sklearn/model_selection/_validation.py", line 888, in _fit_and_score
+    estimator.fit(X_train, y_train, **fit_params)
+  File "/Users/saliherenyzb/Documents/Codex/2026-12-04/lo/work/venv/lib/python3.12/site-packages/xgboost/core.py", line 620, in inner_f
+    return func(**kwargs)
+           ^^^^^^^^^^^^^^
+  File "/Users/saliherenyzb/Documents/Codex/2026-12-04/lo/work/venv/lib/python3.12/site-packages/xgboost/sklearn.py", line 1025, in fit
+    self._Booster = train(
+                    ^^^^^^
+  File "/Users/saliherenyzb/Documents/Codex/2026-12-04/lo/work/venv/lib/python3.12/site-packages/xgboost/core.py", line 620, in inner_f
+    return func(**kwargs)
+           ^^^^^^^^^^^^^^
+  File "/Users/saliherenyzb/Documents/Codex/2026-12-04/lo/work/venv/lib/python3.12/site-packages/xgboost/training.py", line 185, in train
+    bst.update(dtrain, i, obj)
+  File "/Users/saliherenyzb/Documents/Codex/2026-12-04/lo/work/venv/lib/python3.12/site-packages/xgboost/core.py", line 1918, in update
+    _check_call(_LIB.XGBoosterUpdateOneIter(self.handle,
+  File "/Users/saliherenyzb/Documents/Codex/2026-12-04/lo/work/venv/lib/python3.12/site-packages/xgboost/core.py", line 279, in _check_call
+    raise XGBoostError(py_str(_LIB.XGBGetLastError()))
+xgboost.core.XGBoostError: [22:05:52] /Users/runner/work/xgboost/xgboost/python-package/build/temp.macosx-11.0-arm64-cpython-38/xgboost/src/data/iterative_dmatrix.h:67: Only `hist` and `gpu_hist` tree method can use `QuantileDMatrix`.
+Stack trace:
+  [bt] (0) 1   libxgboost.dylib                    0x000000011f8319f8 dmlc::LogMessageFatal::~LogMessageFatal() + 124
+  [bt] (1) 2   libxgboost.dylib                    0x000000011f8ecf88 auto xgboost::data::IterativeDMatrix::InvalidTreeMethod<xgboost::SortedCSCPage>() + 76
+  [bt] (2) 3   libxgboost.dylib                    0x000000011fa151b0 xgboost::tree::ColMaker::LazyGetColumnDensity(xgboost::DMatrix*) + 168
+  [bt] (3) 4   libxgboost.dylib                    0x000000011fa14780 xgboost::tree::ColMaker::Update(xgboost::HostDeviceVector<xgboost::detail::GradientPairInternal<float>>*, xgboost::DMatrix*, xgboost::common::Span<xgboost::HostDeviceVector<int>, 18446744073709551615ul>, std::__1::vector<xgboost::RegTree*, std::__1::allocator<xgboost::RegTree*>> const&) + 220
+  [bt] (4) 5   libxgboost.dylib                    0x000000011f91965c xgboost::gbm::GBTree::BoostNewTrees(xgboost::HostDeviceVector<xgboost::detail::GradientPairInternal<float>>*, xgboost::DMatrix*, int, std::__1::vector<std::__1::unique_ptr<xgboost::RegTree, std::__1::default_delete<xgboost::RegTree>>, std::__1::allocator<std::__1::unique_ptr<xgboost::RegTree, std::__1::default_delete<xgboost::RegTree>>>>*) + 1860
+  [bt] (5) 6   libxgboost.dylib                    0x000000011f913440 xgboost::gbm::GBTree::DoBoost(xgboost::DMatrix*, xgboost::HostDeviceVector<xgboost::detail::GradientPairInternal<float>>*, xgboost::PredictionCacheEntry*, xgboost::ObjFunction const*) + 460
+  [bt] (6) 7   libxgboost.dylib                    0x000000011f93272c xgboost::LearnerImpl::UpdateOneIter(int, std::__1::shared_ptr<xgboost::DMatrix>) + 692
+  [bt] (7) 8   libxgboost.dylib                    0x000000011f84b248 XGBoosterUpdateOneIter + 144
+  [bt] (8) 9   python3.12                          0x0000000102cd8050 ffi_call_SYSV + 80
+
+
+
+--------------------------------------------------------------------------------
+15 fits failed with the following error:
+Traceback (most recent call last):
+  File "/Users/saliherenyzb/Documents/Codex/2026-12-04/lo/work/venv/lib/python3.12/site-packages/sklearn/model_selection/_validation.py", line 888, in _fit_and_score
+    estimator.fit(X_train, y_train, **fit_params)
+  File "/Users/saliherenyzb/Documents/Codex/2026-12-04/lo/work/venv/lib/python3.12/site-packages/xgboost/core.py", line 620, in inner_f
+    return func(**kwargs)
+           ^^^^^^^^^^^^^^
+  File "/Users/saliherenyzb/Documents/Codex/2026-12-04/lo/work/venv/lib/python3.12/site-packages/xgboost/sklearn.py", line 1025, in fit
+    self._Booster = train(
+                    ^^^^^^
+  File "/Users/saliherenyzb/Documents/Codex/2026-12-04/lo/work/venv/lib/python3.12/site-packages/xgboost/core.py", line 620, in inner_f
+    return func(**kwargs)
+           ^^^^^^^^^^^^^^
+  File "/Users/saliherenyzb/Documents/Codex/2026-12-04/lo/work/venv/lib/python3.12/site-packages/xgboost/training.py", line 185, in train
+    bst.update(dtrain, i, obj)
+  File "/Users/saliherenyzb/Documents/Codex/2026-12-04/lo/work/venv/lib/python3.12/site-packages/xgboost/core.py", line 1918, in update
+    _check_call(_LIB.XGBoosterUpdateOneIter(self.handle,
+  File "/Users/saliherenyzb/Documents/Codex/2026-12-04/lo/work/venv/lib/python3.12/site-packages/xgboost/core.py", line 279, in _check_call
+    raise XGBoostError(py_str(_LIB.XGBGetLastError()))
+xgboost.core.XGBoostError: [22:05:52] /Users/runner/work/xgboost/xgboost/python-package/build/temp.macosx-11.0-arm64-cpython-38/xgboost/src/data/iterative_dmatrix.h:67: Only `hist` and `gpu_hist` tree method can use `QuantileDMatrix`.
+Stack trace:
+  [bt] (0) 1   libxgboost.dylib                    0x000000011d6519f8 dmlc::LogMessageFatal::~LogMessageFatal() + 124
+  [bt] (1) 2   libxgboost.dylib                    0x000000011d70cf88 auto xgboost::data::IterativeDMatrix::InvalidTreeMethod<xgboost::SortedCSCPage>() + 76
+  [bt] (2) 3   libxgboost.dylib                    0x000000011d8351b0 xgboost::tree::ColMaker::LazyGetColumnDensity(xgboost::DMatrix*) + 168
+  [bt] (3) 4   libxgboost.dylib                    0x000000011d834780 xgboost::tree::ColMaker::Update(xgboost::HostDeviceVector<xgboost::detail::GradientPairInternal<float>>*, xgboost::DMatrix*, xgboost::common::Span<xgboost::HostDeviceVector<int>, 18446744073709551615ul>, std::__1::vector<xgboost::RegTree*, std::__1::allocator<xgboost::RegTree*>> const&) + 220
+  [bt] (4) 5   libxgboost.dylib                    0x000000011d73965c xgboost::gbm::GBTree::BoostNewTrees(xgboost::HostDeviceVector<xgboost::detail::GradientPairInternal<float>>*, xgboost::DMatrix*, int, std::__1::vector<std::__1::unique_ptr<xgboost::RegTree, std::__1::default_delete<xgboost::RegTree>>, std::__1::allocator<std::__1::unique_ptr<xgboost::RegTree, std::__1::default_delete<xgboost::RegTree>>>>*) + 1860
+  [bt] (5) 6   libxgboost.dylib                    0x000000011d733440 xgboost::gbm::GBTree::DoBoost(xgboost::DMatrix*, xgboost::HostDeviceVector<xgboost::detail::GradientPairInternal<float>>*, xgboost::PredictionCacheEntry*, xgboost::ObjFunction const*) + 460
+  [bt] (6) 7   libxgboost.dylib                    0x000000011d75272c xgboost::LearnerImpl::UpdateOneIter(int, std::__1::shared_ptr<xgboost::DMatrix>) + 692
+  [bt] (7) 8   libxgboost.dylib                    0x000000011d66b248 XGBoosterUpdateOneIter + 144
+  [bt] (8) 9   python3.12                          0x0000000100ac8050 ffi_call_SYSV + 80
+
+
+
+--------------------------------------------------------------------------------
+19 fits failed with the following error:
+Traceback (most recent call last):
+  File "/Users/saliherenyzb/Documents/Codex/2026-12-04/lo/work/venv/lib/python3.12/site-packages/sklearn/model_selection/_validation.py", line 888, in _fit_and_score
+    estimator.fit(X_train, y_train, **fit_params)
+  File "/Users/saliherenyzb/Documents/Codex/2026-12-04/lo/work/venv/lib/python3.12/site-packages/xgboost/core.py", line 620, in inner_f
+    return func(**kwargs)
+           ^^^^^^^^^^^^^^
+  File "/Users/saliherenyzb/Documents/Codex/2026-12-04/lo/work/venv/lib/python3.12/site-packages/xgboost/sklearn.py", line 1025, in fit
+    self._Booster = train(
+                    ^^^^^^
+  File "/Users/saliherenyzb/Documents/Codex/2026-12-04/lo/work/venv/lib/python3.12/site-packages/xgboost/core.py", line 620, in inner_f
+    return func(**kwargs)
+           ^^^^^^^^^^^^^^
+  File "/Users/saliherenyzb/Documents/Codex/2026-12-04/lo/work/venv/lib/python3.12/site-packages/xgboost/training.py", line 185, in train
+    bst.update(dtrain, i, obj)
+  File "/Users/saliherenyzb/Documents/Codex/2026-12-04/lo/work/venv/lib/python3.12/site-packages/xgboost/core.py", line 1918, in update
+    _check_call(_LIB.XGBoosterUpdateOneIter(self.handle,
+  File "/Users/saliherenyzb/Documents/Codex/2026-12-04/lo/work/venv/lib/python3.12/site-packages/xgboost/core.py", line 279, in _check_call
+    raise XGBoostError(py_str(_LIB.XGBGetLastError()))
+xgboost.core.XGBoostError: [22:05:52] /Users/runner/work/xgboost/xgboost/python-package/build/temp.macosx-11.0-arm64-cpython-38/xgboost/src/data/iterative_dmatrix.h:67: Only `hist` and `gpu_hist` tree method can use `QuantileDMatrix`.
+Stack trace:
+  [bt] (0) 1   libxgboost.dylib                    0x000000011d5859f8 dmlc::LogMessageFatal::~LogMessageFatal() + 124
+  [bt] (1) 2   libxgboost.dylib                    0x000000011d640f88 auto xgboost::data::IterativeDMatrix::InvalidTreeMethod<xgboost::SortedCSCPage>() + 76
+  [bt] (2) 3   libxgboost.dylib                    0x000000011d7691b0 xgboost::tree::ColMaker::LazyGetColumnDensity(xgboost::DMatrix*) + 168
+  [bt] (3) 4   libxgboost.dylib                    0x000000011d768780 xgboost::tree::ColMaker::Update(xgboost::HostDeviceVector<xgboost::detail::GradientPairInternal<float>>*, xgboost::DMatrix*, xgboost::common::Span<xgboost::HostDeviceVector<int>, 18446744073709551615ul>, std::__1::vector<xgboost::RegTree*, std::__1::allocator<xgboost::RegTree*>> const&) + 220
+  [bt] (4) 5   libxgboost.dylib                    0x000000011d66d65c xgboost::gbm::GBTree::BoostNewTrees(xgboost::HostDeviceVector<xgboost::detail::GradientPairInternal<float>>*, xgboost::DMatrix*, int, std::__1::vector<std::__1::unique_ptr<xgboost::RegTree, std::__1::default_delete<xgboost::RegTree>>, std::__1::allocator<std::__1::unique_ptr<xgboost::RegTree, std::__1::default_delete<xgboost::RegTree>>>>*) + 1860
+  [bt] (5) 6   libxgboost.dylib                    0x000000011d667440 xgboost::gbm::GBTree::DoBoost(xgboost::DMatrix*, xgboost::HostDeviceVector<xgboost::detail::GradientPairInternal<float>>*, xgboost::PredictionCacheEntry*, xgboost::ObjFunction const*) + 460
+  [bt] (6) 7   libxgboost.dylib                    0x000000011d68672c xgboost::LearnerImpl::UpdateOneIter(int, std::__1::shared_ptr<xgboost::DMatrix>) + 692
+  [bt] (7) 8   libxgboost.dylib                    0x000000011d59f248 XGBoosterUpdateOneIter + 144
+  [bt] (8) 9   python3.12                          0x0000000100954050 ffi_call_SYSV + 80
+
+
+
+--------------------------------------------------------------------------------
+14 fits failed with the following error:
+Traceback (most recent call last):
+  File "/Users/saliherenyzb/Documents/Codex/2026-12-04/lo/work/venv/lib/python3.12/site-packages/sklearn/model_selection/_validation.py", line 888, in _fit_and_score
+    estimator.fit(X_train, y_train, **fit_params)
+  File "/Users/saliherenyzb/Documents/Codex/2026-12-04/lo/work/venv/lib/python3.12/site-packages/xgboost/core.py", line 620, in inner_f
+    return func(**kwargs)
+           ^^^^^^^^^^^^^^
+  File "/Users/saliherenyzb/Documents/Codex/2026-12-04/lo/work/venv/lib/python3.12/site-packages/xgboost/sklearn.py", line 1025, in fit
+    self._Booster = train(
+                    ^^^^^^
+  File "/Users/saliherenyzb/Documents/Codex/2026-12-04/lo/work/venv/lib/python3.12/site-packages/xgboost/core.py", line 620, in inner_f
+    return func(**kwargs)
+           ^^^^^^^^^^^^^^
+  File "/Users/saliherenyzb/Documents/Codex/2026-12-04/lo/work/venv/lib/python3.12/site-packages/xgboost/training.py", line 185, in train
+    bst.update(dtrain, i, obj)
+  File "/Users/saliherenyzb/Documents/Codex/2026-12-04/lo/work/venv/lib/python3.12/site-packages/xgboost/core.py", line 1918, in update
+    _check_call(_LIB.XGBoosterUpdateOneIter(self.handle,
+  File "/Users/saliherenyzb/Documents/Codex/2026-12-04/lo/work/venv/lib/python3.12/site-packages/xgboost/core.py", line 279, in _check_call
+    raise XGBoostError(py_str(_LIB.XGBGetLastError()))
+xgboost.core.XGBoostError: [22:05:52] /Users/runner/work/xgboost/xgboost/python-package/build/temp.macosx-11.0-arm64-cpython-38/xgboost/src/data/iterative_dmatrix.h:67: Only `hist` and `gpu_hist` tree method can use `QuantileDMatrix`.
+Stack trace:
+  [bt] (0) 1   libxgboost.dylib                    0x000000011d9499f8 dmlc::LogMessageFatal::~LogMessageFatal() + 124
+  [bt] (1) 2   libxgboost.dylib                    0x000000011da04f88 auto xgboost::data::IterativeDMatrix::InvalidTreeMethod<xgboost::SortedCSCPage>() + 76
+  [bt] (2) 3   libxgboost.dylib                    0x000000011db2d1b0 xgboost::tree::ColMaker::LazyGetColumnDensity(xgboost::DMatrix*) + 168
+  [bt] (3) 4   libxgboost.dylib                    0x000000011db2c780 xgboost::tree::ColMaker::Update(xgboost::HostDeviceVector<xgboost::detail::GradientPairInternal<float>>*, xgboost::DMatrix*, xgboost::common::Span<xgboost::HostDeviceVector<int>, 18446744073709551615ul>, std::__1::vector<xgboost::RegTree*, std::__1::allocator<xgboost::RegTree*>> const&) + 220
+  [bt] (4) 5   libxgboost.dylib                    0x000000011da3165c xgboost::gbm::GBTree::BoostNewTrees(xgboost::HostDeviceVector<xgboost::detail::GradientPairInternal<float>>*, xgboost::DMatrix*, int, std::__1::vector<std::__1::unique_ptr<xgboost::RegTree, std::__1::default_delete<xgboost::RegTree>>, std::__1::allocator<std::__1::unique_ptr<xgboost::RegTree, std::__1::default_delete<xgboost::RegTree>>>>*) + 1860
+  [bt] (5) 6   libxgboost.dylib                    0x000000011da2b440 xgboost::gbm::GBTree::DoBoost(xgboost::DMatrix*, xgboost::HostDeviceVector<xgboost::detail::GradientPairInternal<float>>*, xgboost::PredictionCacheEntry*, xgboost::ObjFunction const*) + 460
+  [bt] (6) 7   libxgboost.dylib                    0x000000011da4a72c xgboost::LearnerImpl::UpdateOneIter(int, std::__1::shared_ptr<xgboost::DMatrix>) + 692
+  [bt] (7) 8   libxgboost.dylib                    0x000000011d963248 XGBoosterUpdateOneIter + 144
+  [bt] (8) 9   python3.12                          0x0000000100d80050 ffi_call_SYSV + 80
+
+
+
+--------------------------------------------------------------------------------
+13 fits failed with the following error:
+Traceback (most recent call last):
+  File "/Users/saliherenyzb/Documents/Codex/2026-12-04/lo/work/venv/lib/python3.12/site-packages/sklearn/model_selection/_validation.py", line 888, in _fit_and_score
+    estimator.fit(X_train, y_train, **fit_params)
+  File "/Users/saliherenyzb/Documents/Codex/2026-12-04/lo/work/venv/lib/python3.12/site-packages/xgboost/core.py", line 620, in inner_f
+    return func(**kwargs)
+           ^^^^^^^^^^^^^^
+  File "/Users/saliherenyzb/Documents/Codex/2026-12-04/lo/work/venv/lib/python3.12/site-packages/xgboost/sklearn.py", line 1025, in fit
+    self._Booster = train(
+                    ^^^^^^
+  File "/Users/saliherenyzb/Documents/Codex/2026-12-04/lo/work/venv/lib/python3.12/site-packages/xgboost/core.py", line 620, in inner_f
+    return func(**kwargs)
+           ^^^^^^^^^^^^^^
+  File "/Users/saliherenyzb/Documents/Codex/2026-12-04/lo/work/venv/lib/python3.12/site-packages/xgboost/training.py", line 185, in train
+    bst.update(dtrain, i, obj)
+  File "/Users/saliherenyzb/Documents/Codex/2026-12-04/lo/work/venv/lib/python3.12/site-packages/xgboost/core.py", line 1918, in update
+    _check_call(_LIB.XGBoosterUpdateOneIter(self.handle,
+  File "/Users/saliherenyzb/Documents/Codex/2026-12-04/lo/work/venv/lib/python3.12/site-packages/xgboost/core.py", line 279, in _check_call
+    raise XGBoostError(py_str(_LIB.XGBGetLastError()))
+xgboost.core.XGBoostError: [22:05:52] /Users/runner/work/xgboost/xgboost/python-package/build/temp.macosx-11.0-arm64-cpython-38/xgboost/src/data/iterative_dmatrix.h:67: Only `hist` and `gpu_hist` tree method can use `QuantileDMatrix`.
+Stack trace:
+  [bt] (0) 1   libxgboost.dylib                    0x000000011d26d9f8 dmlc::LogMessageFatal::~LogMessageFatal() + 124
+  [bt] (1) 2   libxgboost.dylib                    0x000000011d328f88 auto xgboost::data::IterativeDMatrix::InvalidTreeMethod<xgboost::SortedCSCPage>() + 76
+  [bt] (2) 3   libxgboost.dylib                    0x000000011d4511b0 xgboost::tree::ColMaker::LazyGetColumnDensity(xgboost::DMatrix*) + 168
+  [bt] (3) 4   libxgboost.dylib                    0x000000011d450780 xgboost::tree::ColMaker::Update(xgboost::HostDeviceVector<xgboost::detail::GradientPairInternal<float>>*, xgboost::DMatrix*, xgboost::common::Span<xgboost::HostDeviceVector<int>, 18446744073709551615ul>, std::__1::vector<xgboost::RegTree*, std::__1::allocator<xgboost::RegTree*>> const&) + 220
+  [bt] (4) 5   libxgboost.dylib                    0x000000011d35565c xgboost::gbm::GBTree::BoostNewTrees(xgboost::HostDeviceVector<xgboost::detail::GradientPairInternal<float>>*, xgboost::DMatrix*, int, std::__1::vector<std::__1::unique_ptr<xgboost::RegTree, std::__1::default_delete<xgboost::RegTree>>, std::__1::allocator<std::__1::unique_ptr<xgboost::RegTree, std::__1::default_delete<xgboost::RegTree>>>>*) + 1860
+  [bt] (5) 6   libxgboost.dylib                    0x000000011d34f440 xgboost::gbm::GBTree::DoBoost(xgboost::DMatrix*, xgboost::HostDeviceVector<xgboost::detail::GradientPairInternal<float>>*, xgboost::PredictionCacheEntry*, xgboost::ObjFunction const*) + 460
+  [bt] (6) 7   libxgboost.dylib                    0x000000011d36e72c xgboost::LearnerImpl::UpdateOneIter(int, std::__1::shared_ptr<xgboost::DMatrix>) + 692
+  [bt] (7) 8   libxgboost.dylib                    0x000000011d287248 XGBoosterUpdateOneIter + 144
+  [bt] (8) 9   python3.12                          0x0000000100780050 ffi_call_SYSV + 80
+
+
+
+--------------------------------------------------------------------------------
+13 fits failed with the following error:
+Traceback (most recent call last):
+  File "/Users/saliherenyzb/Documents/Codex/2026-12-04/lo/work/venv/lib/python3.12/site-packages/sklearn/model_selection/_validation.py", line 888, in _fit_and_score
+    estimator.fit(X_train, y_train, **fit_params)
+  File "/Users/saliherenyzb/Documents/Codex/2026-12-04/lo/work/venv/lib/python3.12/site-packages/xgboost/core.py", line 620, in inner_f
+    return func(**kwargs)
+           ^^^^^^^^^^^^^^
+  File "/Users/saliherenyzb/Documents/Codex/2026-12-04/lo/work/venv/lib/python3.12/site-packages/xgboost/sklearn.py", line 1025, in fit
+    self._Booster = train(
+                    ^^^^^^
+  File "/Users/saliherenyzb/Documents/Codex/2026-12-04/lo/work/venv/lib/python3.12/site-packages/xgboost/core.py", line 620, in inner_f
+    return func(**kwargs)
+           ^^^^^^^^^^^^^^
+  File "/Users/saliherenyzb/Documents/Codex/2026-12-04/lo/work/venv/lib/python3.12/site-packages/xgboost/training.py", line 185, in train
+    bst.update(dtrain, i, obj)
+  File "/Users/saliherenyzb/Documents/Codex/2026-12-04/lo/work/venv/lib/python3.12/site-packages/xgboost/core.py", line 1918, in update
+    _check_call(_LIB.XGBoosterUpdateOneIter(self.handle,
+  File "/Users/saliherenyzb/Documents/Codex/2026-12-04/lo/work/venv/lib/python3.12/site-packages/xgboost/core.py", line 279, in _check_call
+    raise XGBoostError(py_str(_LIB.XGBGetLastError()))
+xgboost.core.XGBoostError: [22:05:52] /Users/runner/work/xgboost/xgboost/python-package/build/temp.macosx-11.0-arm64-cpython-38/xgboost/src/data/iterative_dmatrix.h:67: Only `hist` and `gpu_hist` tree method can use `QuantileDMatrix`.
+Stack trace:
+  [bt] (0) 1   libxgboost.dylib                    0x000000011dbe99f8 dmlc::LogMessageFatal::~LogMessageFatal() + 124
+  [bt] (1) 2   libxgboost.dylib                    0x000000011dca4f88 auto xgboost::data::IterativeDMatrix::InvalidTreeMethod<xgboost::SortedCSCPage>() + 76
+  [bt] (2) 3   libxgboost.dylib                    0x000000011ddcd1b0 xgboost::tree::ColMaker::LazyGetColumnDensity(xgboost::DMatrix*) + 168
+  [bt] (3) 4   libxgboost.dylib                    0x000000011ddcc780 xgboost::tree::ColMaker::Update(xgboost::HostDeviceVector<xgboost::detail::GradientPairInternal<float>>*, xgboost::DMatrix*, xgboost::common::Span<xgboost::HostDeviceVector<int>, 18446744073709551615ul>, std::__1::vector<xgboost::RegTree*, std::__1::allocator<xgboost::RegTree*>> const&) + 220
+  [bt] (4) 5   libxgboost.dylib                    0x000000011dcd165c xgboost::gbm::GBTree::BoostNewTrees(xgboost::HostDeviceVector<xgboost::detail::GradientPairInternal<float>>*, xgboost::DMatrix*, int, std::__1::vector<std::__1::unique_ptr<xgboost::RegTree, std::__1::default_delete<xgboost::RegTree>>, std::__1::allocator<std::__1::unique_ptr<xgboost::RegTree, std::__1::default_delete<xgboost::RegTree>>>>*) + 1860
+  [bt] (5) 6   libxgboost.dylib                    0x000000011dccb440 xgboost::gbm::GBTree::DoBoost(xgboost::DMatrix*, xgboost::HostDeviceVector<xgboost::detail::GradientPairInternal<float>>*, xgboost::PredictionCacheEntry*, xgboost::ObjFunction const*) + 460
+  [bt] (6) 7   libxgboost.dylib                    0x000000011dcea72c xgboost::LearnerImpl::UpdateOneIter(int, std::__1::shared_ptr<xgboost::DMatrix>) + 692
+  [bt] (7) 8   libxgboost.dylib                    0x000000011dc03248 XGBoosterUpdateOneIter + 144
+  [bt] (8) 9   python3.12                          0x00000001010dc050 ffi_call_SYSV + 80
+
+
+
+--------------------------------------------------------------------------------
+9 fits failed with the following error:
+Traceback (most recent call last):
+  File "/Users/saliherenyzb/Documents/Codex/2026-12-04/lo/work/venv/lib/python3.12/site-packages/sklearn/model_selection/_validation.py", line 888, in _fit_and_score
+    estimator.fit(X_train, y_train, **fit_params)
+  File "/Users/saliherenyzb/Documents/Codex/2026-12-04/lo/work/venv/lib/python3.12/site-packages/xgboost/core.py", line 620, in inner_f
+    return func(**kwargs)
+           ^^^^^^^^^^^^^^
+  File "/Users/saliherenyzb/Documents/Codex/2026-12-04/lo/work/venv/lib/python3.12/site-packages/xgboost/sklearn.py", line 1025, in fit
+    self._Booster = train(
+                    ^^^^^^
+  File "/Users/saliherenyzb/Documents/Codex/2026-12-04/lo/work/venv/lib/python3.12/site-packages/xgboost/core.py", line 620, in inner_f
+    return func(**kwargs)
+           ^^^^^^^^^^^^^^
+  File "/Users/saliherenyzb/Documents/Codex/2026-12-04/lo/work/venv/lib/python3.12/site-packages/xgboost/training.py", line 185, in train
+    bst.update(dtrain, i, obj)
+  File "/Users/saliherenyzb/Documents/Codex/2026-12-04/lo/work/venv/lib/python3.12/site-packages/xgboost/core.py", line 1918, in update
+    _check_call(_LIB.XGBoosterUpdateOneIter(self.handle,
+  File "/Users/saliherenyzb/Documents/Codex/2026-12-04/lo/work/venv/lib/python3.12/site-packages/xgboost/core.py", line 279, in _check_call
+    raise XGBoostError(py_str(_LIB.XGBGetLastError()))
+xgboost.core.XGBoostError: [22:05:52] /Users/runner/work/xgboost/xgboost/python-package/build/temp.macosx-11.0-arm64-cpython-38/xgboost/src/data/iterative_dmatrix.h:67: Only `hist` and `gpu_hist` tree method can use `QuantileDMatrix`.
+Stack trace:
+  [bt] (0) 1   libxgboost.dylib                    0x0000000121d5d9f8 dmlc::LogMessageFatal::~LogMessageFatal() + 124
+  [bt] (1) 2   libxgboost.dylib                    0x0000000121e18f88 auto xgboost::data::IterativeDMatrix::InvalidTreeMethod<xgboost::SortedCSCPage>() + 76
+  [bt] (2) 3   libxgboost.dylib                    0x0000000121f411b0 xgboost::tree::ColMaker::LazyGetColumnDensity(xgboost::DMatrix*) + 168
+  [bt] (3) 4   libxgboost.dylib                    0x0000000121f40780 xgboost::tree::ColMaker::Update(xgboost::HostDeviceVector<xgboost::detail::GradientPairInternal<float>>*, xgboost::DMatrix*, xgboost::common::Span<xgboost::HostDeviceVector<int>, 18446744073709551615ul>, std::__1::vector<xgboost::RegTree*, std::__1::allocator<xgboost::RegTree*>> const&) + 220
+  [bt] (4) 5   libxgboost.dylib                    0x0000000121e4565c xgboost::gbm::GBTree::BoostNewTrees(xgboost::HostDeviceVector<xgboost::detail::GradientPairInternal<float>>*, xgboost::DMatrix*, int, std::__1::vector<std::__1::unique_ptr<xgboost::RegTree, std::__1::default_delete<xgboost::RegTree>>, std::__1::allocator<std::__1::unique_ptr<xgboost::RegTree, std::__1::default_delete<xgboost::RegTree>>>>*) + 1860
+  [bt] (5) 6   libxgboost.dylib                    0x0000000121e3f440 xgboost::gbm::GBTree::DoBoost(xgboost::DMatrix*, xgboost::HostDeviceVector<xgboost::detail::GradientPairInternal<float>>*, xgboost::PredictionCacheEntry*, xgboost::ObjFunction const*) + 460
+  [bt] (6) 7   libxgboost.dylib                    0x0000000121e5e72c xgboost::LearnerImpl::UpdateOneIter(int, std::__1::shared_ptr<xgboost::DMatrix>) + 692
+  [bt] (7) 8   libxgboost.dylib                    0x0000000121d77248 XGBoosterUpdateOneIter + 144
+  [bt] (8) 9   python3.12                          0x0000000105194050 ffi_call_SYSV + 80
+
+
+

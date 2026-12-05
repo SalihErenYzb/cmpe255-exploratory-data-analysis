@@ -1,0 +1,54 @@
+{
+  "source_sha256": {
+    "AB_NYC_2019.csv": "e420db40ff10fcb40efc1b5b1648ee0b18a48f4e4537155cecc59fe95d18783a",
+    "DailyDelhiClimateTrain.csv": "436002a3aef6647ae343e440b67b61d04e380bad3c60284e2cdc660d91514977"
+  },
+  "airbnb": {
+    "rows": 48895,
+    "cleaned_rows": 48884,
+    "duplicates": 0,
+    "missing": {
+      "id": 0,
+      "name": 16,
+      "host_id": 0,
+      "host_name": 21,
+      "neighbourhood_group": 0,
+      "neighbourhood": 0,
+      "latitude": 0,
+      "longitude": 0,
+      "room_type": 0,
+      "price": 0,
+      "minimum_nights": 0,
+      "number_of_reviews": 0,
+      "last_review": 10052,
+      "reviews_per_month": 10052,
+      "calculated_host_listings_count": 0,
+      "availability_365": 0
+    },
+    "invalid_prices": 11,
+    "structural_review_zeros": 10051
+  },
+  "climate": {
+    "rows": 1462,
+    "duplicates": 0,
+    "missing": {
+      "date": 0,
+      "meantemp": 0,
+      "humidity": 0,
+      "wind_speed": 0,
+      "meanpressure": 0
+    },
+    "invalid_pressures": 7,
+    "remaining_missing_pressure": 0,
+    "date_gaps": 0
+  },
+  "plots": {
+    "v1_geographic": "artifacts/agent/v1_geographic_distribution.png",
+    "v2_room_type": "artifacts/agent/v2_room_type_distribution.png",
+    "v3_price_spread": "artifacts/agent/v3_price_spread.png",
+    "v4_climate_trends": "artifacts/agent/v4_climate_trends.png",
+    "v5_correlation": "artifacts/agent/v5_climate_correlation.png",
+    "v6_pressure_dist": "artifacts/agent/v6_pressure_outliers.png"
+  },
+  "provenance": "Gemini-generated plots; reviewed and completed locally after Colab quota limit. Synthetic results rejected."
+}

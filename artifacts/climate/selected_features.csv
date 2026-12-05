@@ -1,0 +1,13 @@
+model_column,original_feature
+f0,numeric__meantemp_lag1
+f1,numeric__meantemp_mean7
+f2,numeric__humidity_lag1
+f3,numeric__humidity_mean7
+f4,numeric__wind_speed_lag1
+f5,numeric__wind_speed_mean7
+f6,numeric__meanpressure_lag1
+f7,numeric__meanpressure_mean7
+f8,numeric__temp_lag7
+f9,numeric__temp_std7
+f10,numeric__sin_day
+f11,numeric__cos_day

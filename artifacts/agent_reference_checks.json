@@ -1,0 +1,39 @@
+{
+  "status": "Independent deterministic reference checks; Gemini execution is still required.",
+  "airbnb": {
+    "rows": 48895,
+    "duplicates": 0,
+    "nonpositive_prices": 11,
+    "missing": {
+      "id": 0,
+      "name": 16,
+      "host_id": 0,
+      "host_name": 21,
+      "neighbourhood_group": 0,
+      "neighbourhood": 0,
+      "latitude": 0,
+      "longitude": 0,
+      "room_type": 0,
+      "price": 0,
+      "minimum_nights": 0,
+      "number_of_reviews": 0,
+      "last_review": 10052,
+      "reviews_per_month": 10052,
+      "calculated_host_listings_count": 0,
+      "availability_365": 0
+    }
+  },
+  "climate": {
+    "rows": 1462,
+    "duplicates": 0,
+    "duplicate_dates": 0,
+    "pressure_outside_900_1100": 7,
+    "missing": {
+      "date": 0,
+      "meantemp": 0,
+      "humidity": 0,
+      "wind_speed": 0,
+      "meanpressure": 0
+    }
+  }
+}

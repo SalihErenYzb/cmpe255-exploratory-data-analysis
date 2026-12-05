@@ -1,0 +1,47 @@
+{
+  "notebooks": {
+    "02_delhi_timeseries.ipynb": {
+      "executed_code_cells": 8,
+      "errors": 0
+    },
+    "01_airbnb_tabular.ipynb": {
+      "executed_code_cells": 6,
+      "errors": 0
+    }
+  },
+  "videos": {
+    "part1a_airbnb_walkthrough.mp4": [
+      "Duration: 00:06:25.85, start: 0.000000, bitrate: 123 kb/s",
+      "Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 1920x1080, 24 kb/s, 10 fps, 10 tbr, 10240 tbn, start 0.046484 (default)",
+      "Stream #0:1[0x2](und): Audio: aac (LC) (mp4a / 0x6134706D), 22050 Hz, mono, fltp, 97 kb/s (default)",
+      "Stream #0:0 -> #0:0 (h264 (native) -> wrapped_avframe (native))",
+      "Stream #0:1 -> #0:1 (aac (native) -> pcm_s16le (native))",
+      "Stream #0:0(und): Video: wrapped_avframe, yuv420p(progressive), 1920x1080, q=2-31, 200 kb/s, 10 fps, 10 tbn (default)",
+      "Stream #0:1(und): Audio: pcm_s16le, 22050 Hz, mono, s16, 352 kb/s (default)",
+      "[Parsed_volumedetect_0 @ 0x12a7084d0] mean_volume: -15.3 dB",
+      "[Parsed_volumedetect_0 @ 0x12a7084d0] max_volume: -2.1 dB"
+    ],
+    "part1b_climate_walkthrough.mp4": [
+      "Duration: 00:06:24.05, start: 0.000000, bitrate: 124 kb/s",
+      "Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 1920x1080, 25 kb/s, 10 fps, 10 tbr, 10240 tbn, start 0.046484 (default)",
+      "Stream #0:1[0x2](und): Audio: aac (LC) (mp4a / 0x6134706D), 22050 Hz, mono, fltp, 97 kb/s (default)",
+      "Stream #0:0 -> #0:0 (h264 (native) -> wrapped_avframe (native))",
+      "Stream #0:1 -> #0:1 (aac (native) -> pcm_s16le (native))",
+      "Stream #0:0(und): Video: wrapped_avframe, yuv420p(progressive), 1920x1080, q=2-31, 200 kb/s, 10 fps, 10 tbn (default)",
+      "Stream #0:1(und): Audio: pcm_s16le, 22050 Hz, mono, s16, 352 kb/s (default)",
+      "[Parsed_volumedetect_0 @ 0x143e1ef20] mean_volume: -15.9 dB",
+      "[Parsed_volumedetect_0 @ 0x143e1ef20] max_volume: -1.9 dB"
+    ]
+  },
+  "metric_checks": {
+    "airbnb": "6 models independently recomputed from predictions",
+    "climate": "8 models independently recomputed from predictions"
+  },
+  "part2": {
+    "executed_code_cells": 3,
+    "errors": 0,
+    "source_hashes_verified": true,
+    "plots_reviewed": 6,
+    "imputation_past_only_assertions_passed": true
+  }
+}

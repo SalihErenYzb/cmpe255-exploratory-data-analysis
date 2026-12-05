@@ -1,0 +1,28 @@
+Tool: Gemini Data Science Agent in Google Colab.
+Course source: https://docs.google.com/presentation/d/12V4wXjPd0ymc4tcFSsQdpeQFYdtKwzQglG81nXYEO0k/edit
+The deck explicitly links https://developers.googleblog.com/en/data-science-agent-in-colab-with-gemini/.
+
+INITIAL PROMPT — paste into Gemini in Colab after uploading the two dataset CSVs:
+
+Act as a data science agent. Independently plan, write, execute, inspect, and revise an exploratory data analysis of the supplied AB_NYC_2019.csv and DailyDelhiClimateTrain.csv. This is Part 2 of a CMPE 255 assignment, comparing agentic analysis with a separate manual workflow. Do not simply reuse the Part 1 notebook.
+
+Start by stating the questions you will investigate and a short execution plan. Use Python to inspect actual rows, schema, missingness, unique values, duplicate rows and, for climate, duplicate dates and missing dates. Run the code and use only measured results in your conclusions. Keep the raw files unchanged.
+
+For Airbnb: investigate advertised price distributions, room types, borough differences, map coordinates, missing review fields, zero prices, and extreme minimum-night values. Explain why a missing review rate for a never-reviewed listing differs from a genuinely missing measurement. Avoid publishing host or listing names. Do not assume price equals revenue or availability equals occupancy.
+
+For Delhi climate: plot each variable over time, monthly seasonal distributions, correlations, lag dependence, and implausible pressure observations. Explain whether the pressure extremes look like data-quality issues. Use explicit plausibility rules, keep an audit of every exclusion or replacement, and do not invent missingness or pretend synthetic corruption is original data.
+
+Produce at least six legible plots across both datasets, concise interpretations tied to computed values, a cleaning proposal, an executed cleaning audit, and a limitations section. If you add any predictive modeling, use host-separated holdout for Airbnb and chronological holdout with shifted lags for climate; fit transformations only on training data. Never use the future to impute historical weather.
+
+After execution, critically check your own claims against the outputs. Export an executed notebook plus a machine-readable JSON report containing row counts, missing counts, duplicate counts, Airbnb nonpositive price count, climate pressure-out-of-range count (900–1100 hPa), chart file paths, and key findings. Identify any failed execution or unresolved ambiguity honestly. Record the prompt, your plan, any follow-up corrections, and final conclusions as markdown in the notebook so the agent workflow is auditable.
+
+FOLLOW-UP REVIEW PROMPT — use after the initial execution:
+
+Audit your output. Which conclusions are descriptive associations rather than causal? Verify all reported counts by recomputing them directly from the original files. Confirm that no host names are exposed and that any weather imputations use only prior dates. Add a table of claims, code cells supporting them, and caveats. Correct unsupported claims and retain the correction history.
+
+COMPLETION CHECKLIST:
+1. Save actual Gemini-generated code and executed outputs in notebooks/03_gemini_agent_eda.ipynb.
+2. Save the real session prompt/response history; do not fabricate an agent transcript.
+3. Compare the agent's counts to artifacts/agent_reference_checks.json.
+4. Explain at least two differences from Part 1 and which decisions required human review.
+5. Record the real user journey and code walkthrough, upload to YouTube, and add its URL to README.md.

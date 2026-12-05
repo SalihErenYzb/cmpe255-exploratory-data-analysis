@@ -1,0 +1,13 @@
+model_column,original_feature
+f0,numeric__latitude
+f1,numeric__longitude
+f2,numeric__minimum_nights
+f3,numeric__reviews_per_month
+f4,numeric__calculated_host_listings_count
+f5,numeric__availability_365
+f6,numeric__days_since_review
+f7,numeric__missingindicator_days_since_review
+f8,category__neighbourhood_group_Manhattan
+f9,category__neighbourhood_group_Queens
+f10,category__room_type_Entire home/apt
+f11,category__room_type_Private room

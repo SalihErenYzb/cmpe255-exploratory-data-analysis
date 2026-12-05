@@ -1,0 +1,52 @@
+[
+  {
+    "start_seconds": 0,
+    "title": "NYC Airbnb • executed EDA walkthrough",
+    "narration": "This is a narrated walkthrough of Part 1 A of the CMPE 255 exploratory data analysis assignment, prepared for Salih Eren Yüzbaşıoğlu. The narration is synthetic and the code was prepared with a coding agent, as the assignment permits. The notebook has actually been executed. Our question is whether listing attributes can estimate advertised nightly price for an unseen host. This is a historical 2019 snapshot. Advertised price is not realized revenue, and the analysis should not be treated as current market advice."
+  },
+  {
+    "start_seconds": 36.2,
+    "title": "User journey • reproduce the analysis",
+    "narration": "Start at the repository README and open notebooks slash 01 airbnb tabular dot ipynb. GitHub shows the saved outputs without requiring computation. To reproduce them in Colab, upload or clone the repository, install requirements dot txt, and restart the runtime after installation. Run the download data script if the CSV files are not present. Change the working directory to the repository root, open the notebook, and choose Run all. The setup cell checks that the data directory exists. Outputs are written into artifacts slash airbnb, so results can be inspected even outside the notebook."
+  },
+  {
+    "start_seconds": 76.8,
+    "title": "Audit the raw data before cleaning",
+    "narration": "The first audit uses data types, missing counts, distinct values, and descriptive statistics. There are 48,895 rows and no exact duplicate rows. Eleven listings have nonpositive prices. Ten thousand fifty-two rows have missing review dates and review rates. These counts are measured from the original CSV. We inspect the distributions before changing values. Notice the long price tail, the dominance of entire homes and private rooms, the missing-review pattern, and the spatial distribution across boroughs. The spatial sample is deterministic so the plot is reproducible."
+  },
+  {
+    "start_seconds": 116.6,
+    "title": "Code • separate invalid values from rare values",
+    "narration": "The validity mask removes impossible labels such as nonpositive price, along with invalid coordinate, minimum-night and availability ranges. It removes eleven rows in this data. We do not drop an expensive listing simply because it is unusual. The next block converts review dates and derives a review age using a fixed historical reference. A listing with zero reviews and a missing monthly review rate gets a structural zero. Other missing values are left for the training-fitted imputer. The original data file is never overwritten."
+  },
+  {
+    "start_seconds": 150.2,
+    "title": "Code • host-separated evaluation",
+    "narration": "The group shuffle split uses host ID only as a grouping variable. A host cannot appear in both training and holdout. Otherwise, several similar properties belonging to one host could inflate apparent generalization. The code asserts that the two host sets are disjoint. We take a fixed random sample of 3,500 training listings to bound AutoViML runtime, while keeping the full eligible holdout. The split manifest records which rows are used, held out, or left in the unused training pool. Host and listing IDs and names are not model predictors."
+  },
+  {
+    "start_seconds": 186.2,
+    "title": "Code • train-only preparation",
+    "narration": "The column transformer has two branches. Numeric columns use median imputation with missingness indicators, followed by standard scaling. Categories use the most frequent training value for missing entries and one-hot encoding with unknown categories ignored. Only fit transform on the training predictors learns statistics. The holdout uses transform, never fit transform. This distinction prevents information leakage. These transformed features feed clustering and anomaly detection. Mutual information then selects at most twelve features using training targets only."
+  },
+  {
+    "start_seconds": 223.8,
+    "title": "Clustering and anomaly sensitivity",
+    "narration": "We compare K means cluster counts from two to six using silhouette scores on training data. Two clusters has the largest score, about zero point two seven seven. Cluster medians are saved for interpretation. This is a descriptive grouping, not proof of distinct market segments. Isolation Forest marks two percent of training rows as anomaly candidates. We preserve every holdout row and compare filtered and unfiltered forests. Removing difficult test examples would make evaluation misleading. In fact, anomaly filtering does not improve Airbnb MAE here, so the report does not recommend it as a proven improvement."
+  },
+  {
+    "start_seconds": 263.8,
+    "title": "Code • genuine AutoViML model searches",
+    "narration": "The runner calls AutoViML three times: with no boosting for a linear model, false for a forest, and CatBoost for the boosted family. The returned model classes and parameters are recorded in model info JSON files. Complete execution logs are retained. The initial XGBoost attempt encountered a library tree-method compatibility error; CatBoost is the supported replacement and the failed log remains available. We train on log one plus price, then invert predictions before scoring in dollars. AutoViML only receives holdout predictors, never holdout labels."
+  },
+  {
+    "start_seconds": 301.2,
+    "title": "Measured holdout results",
+    "narration": "The ordinary unfiltered forest achieves the lowest mean absolute error, about 60 dollars and 74 cents. AutoViML CatBoost is close, around 60 dollars and 89 cents, and has the smallest root mean squared error among these candidates. The median baseline has an MAE around 86 dollars and 16 cents. The filtered forest is slightly worse than the unfiltered one. Root mean squared errors remain large because extreme prices are retained. We report both metrics rather than hiding difficult observations. These are descriptive comparisons on one holdout, not evidence of statistically significant superiority."
+  },
+  {
+    "start_seconds": 341.8,
+    "title": "Review artifacts and explain limitations",
+    "narration": "To audit the work, inspect raw quality, cleaning counts, selected features, cluster profiles, training anomaly audit, split manifest, metrics, and the per-model prediction files. Each AutoViML folder includes execution evidence. The notebook explains that the internal AutoViML folds do not preserve host groups; the outer unseen-host holdout is therefore the main assessment. The dataset is historical and observational. No conclusion here establishes a causal effect of location, room type, or reviews. A useful next step would be validation on a later snapshot. The student should review each decision and be prepared to explain it in their own words."
+  }
+]

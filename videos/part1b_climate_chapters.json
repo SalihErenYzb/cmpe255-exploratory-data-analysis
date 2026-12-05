@@ -1,0 +1,52 @@
+[
+  {
+    "start_seconds": 0,
+    "title": "Delhi climate • executed time-series EDA",
+    "narration": "This walkthrough covers Part 1 B of the CMPE 255 assignment: daily climate time series. Narration is synthetic, and the executed code was prepared with coding-agent assistance. We use the Kaggle Delhi climate training and test files. The question is whether yesterday's observations and historical summaries can predict today's mean temperature better than simply using yesterday's temperature. This is a rolling one-day-ahead evaluation with a fixed model. It is not a forecast of an entire future season made from a single starting date."
+  },
+  {
+    "start_seconds": 34.6,
+    "title": "User journey • run and inspect",
+    "narration": "From the README, open notebooks slash 02 delhi timeseries dot ipynb. Install the same pinned requirements and make sure both Delhi CSVs are in the data folder. Run all cells from the repository root. The artifact directory is artifacts slash climate. The raw-data audit and plots come first, followed by domain cleaning, causal feature construction, clustering, anomaly sensitivity, rolling validation, and AutoViML comparisons. The saved HTML export can be opened locally without a Python environment. The prediction CSVs allow independent recalculation of the metrics."
+  },
+  {
+    "start_seconds": 74.0,
+    "title": "EDA • seasonal signal and corrupt pressure",
+    "narration": "The raw training file contains 1,462 observations with no missing cells, no duplicate rows, and no duplicate dates. Missingness is therefore not the main issue in the original file. The pressure plot reveals implausible observations. Seven training rows have pressure outside 900 to 1,100 hectopascals. The temperature series and monthly box plots show a strong seasonal pattern. The correlation heat map describes associations; it does not establish causes. The analysis explicitly distinguishes original missingness from missing values created when invalid measurements are masked."
+  },
+  {
+    "start_seconds": 114.2,
+    "title": "Code • clean without future information",
+    "narration": "The code applies broad plausibility rules to temperature, humidity, wind, and pressure, recording the number of replacements for each variable. It reindexes daily and preserves the training copy of the overlapping January first boundary date. Invalid temperature targets are excluded rather than imputed. Predictor values may be forward-filled from previous observations. There is no backward fill and no interpolation that uses a future endpoint. Any remaining missing predictor values are handled by an imputer fitted on training data. The original files are retained unchanged."
+  },
+  {
+    "start_seconds": 150.4,
+    "title": "Code • shift before rolling",
+    "narration": "The crucial order is shift first, then rolling. For a forecast on day t, the seven-day mean ends on day t minus one. Same-day temperature, humidity, wind and pressure are not inputs. We also add a seven-day temperature lag, historical variability, missingness flags and sine and cosine calendar terms. Calendar terms are known in advance. The first seven days are discarded for warm-up. An assertion confirms that the lag-one temperature exactly matches the previous day's value. This makes the feature timing auditable rather than just assumed."
+  },
+  {
+    "start_seconds": 186.2,
+    "title": "Clustering and statistical anomalies",
+    "narration": "As in the tabular notebook, preprocessing, K means, Isolation Forest and mutual-information selection fit only training rows. Two clusters has the best silhouette among the tested choices, around zero point three six three. These clusters are patterns of lagged weather and calendar features, not authoritative climate categories. Isolation Forest marks two percent of training examples. That does not mean those days are erroneous; extreme weather may be real. We compare filtered and unfiltered models on exactly the same test period, preserving all holdout days."
+  },
+  {
+    "start_seconds": 223.6,
+    "title": "Code • expanding-window validation",
+    "narration": "Before examining test results, the notebook evaluates Ridge and persistence across four expanding training windows with a one-day gap. Each fold fits a fresh median imputer, scaler, and Ridge model. Persistence predicts the previous observed temperature. In three of the four validation folds, persistence has lower MAE than Ridge. This is a useful warning against assuming model complexity helps. We use a fixed Ridge alpha of ten, rather than repeatedly selecting parameters on the outer test set. The fold dates and errors are saved in rolling validation dot CSV."
+  },
+  {
+    "start_seconds": 260.6,
+    "title": "AutoViML • interpret its validation carefully",
+    "narration": "Three actual AutoViML model searches are executed: linear, forest, and CatBoost. AutoViML internally uses randomized cross-validation that is not time-aware. Its internal scores are therefore not presented as valid forecasting estimates. The important comparison is the untouched later test period. We keep a separate temporal baseline and the expanding-window results to make this limitation clear. Training preprocessing, anomaly detection and selection never use outer test labels. There is no claim that this wrapper turns AutoViML into a fully time-aware tuning framework."
+  },
+  {
+    "start_seconds": 298.0,
+    "title": "Forecasts and measured performance",
+    "narration": "AutoViML's linear model achieves about 1.338 degrees Celsius mean absolute error. Persistence achieves about 1.370 degrees, and Ridge about 1.358 degrees. The improvement over persistence is small, roughly three hundredths of a degree. We do not claim statistical significance. The median baseline is much worse, around 7.60 degrees, which shows why a time-aware baseline matters. The plotted series shows actual observations, yesterday's baseline and Ridge across the holdout. Each next-day prediction can use the previous day's actual observation, consistent with the defined operational scenario."
+  },
+  {
+    "start_seconds": 341.0,
+    "title": "Limitations and reproducible evidence",
+    "narration": "The holdout covers a short part of one year in one city. Performance may differ in other seasons, later years, or rare extreme events. One-step forecasting with newly observed lags is easier than multi-step forecasting without future observations. Before any deployment, use more rolling origins, interval forecasts, and additional baselines. The repository includes prepared features, invalid-value counts, feature mappings, cluster profiles, anomaly flags, rolling validation, prediction files and execution logs. Part 2 is a separate agentic analysis and must include a real agent session, not a relabeling of this notebook."
+  }
+]

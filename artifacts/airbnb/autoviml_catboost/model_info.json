@@ -1,0 +1,21 @@
+{
+  "model_class": "CatBoostRegressor",
+  "selected_features": [
+    "f10",
+    "f8",
+    "f1",
+    "f5",
+    "f0",
+    "f2",
+    "f11",
+    "f4",
+    "f7",
+    "f6",
+    "f9",
+    "f3"
+  ],
+  "boosting_flag": "CatBoost",
+  "train_rows": 3430,
+  "test_rows": 9744,
+  "parameters": "{'iterations': 1408, 'loss_function': 'RMSE', 'verbose': 1, 'metric_period': 500, 'one_hot_max_size': 500, 'eval_metric': 'RMSE', 'boosting_type': 'Plain', 'bootstrap_type': 'Bernoulli', 'subsample': 0.7, 'random_state': 99, 'early_stopping_rounds': 2000, 'learning_rate': 0.018206000328063965}"
+}
